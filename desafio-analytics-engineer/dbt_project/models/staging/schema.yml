@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_tickets
+    columns:
+      - name: ticket_id
+        tests:
+          - unique
+          - not_null
+      - name: organization_id
+        tests:
+          - relationships:
+              to: ref('stg_organizations')
+              field: organization_id
+
+  - name: stg_users
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_organizations
+    columns:
+      - name: organization_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_ticket_metrics
+    columns:
+      - name: metric_id
+        tests:
+          - unique
+          - not_null
+      - name: ticket_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_tickets')
+              field: ticket_id
+
+  - name: stg_ticket_sla_events
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null

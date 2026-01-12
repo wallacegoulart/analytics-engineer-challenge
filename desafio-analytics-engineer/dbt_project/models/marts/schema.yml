@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_tickets
+    columns:
+      - name: ticket_id
+        tests:
+          - unique
+          - not_null
+      - name: organization_id
+        tests:
+          - relationships:
+              to: ref('dim_organizations')
+              field: organization_id
+      - name: assignee_id
+        tests:
+          - relationships:
+              to: ref('dim_users')
+              field: user_id
+
+  - name: dim_organizations
+    columns:
+      - name: organization_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_users
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null

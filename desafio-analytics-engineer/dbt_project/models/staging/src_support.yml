@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: support
+    database: datawarehouse
+    schema: raw
+    tables:
+      - name: tickets
+      - name: users
+      - name: organizations
+      - name: groups
+      - name: ticket_metrics
+      - name: ticket_sla_events
