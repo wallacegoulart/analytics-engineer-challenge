@@ -40,5 +40,4 @@ python dbt_runner.py build --project-dir dbt_project --profiles-dir dbt_project
     - `models/marts`: Tabelas finais para análise (Fato/Dimensão).
 - `analyses/`: Queries SQL respondendo às perguntas do case.
 
----
-**Autor**: Candidato
+
